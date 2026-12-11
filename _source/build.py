@@ -9,7 +9,7 @@ LETTER = "https://slowcrossings.substack.com/"
 SITE = "https://seancarneytravel.com/"
 SITEMAP = []
 
-NAV = [("The Letter", LETTER), ("How I work", "how-i-work.html"), ("About", "about.html")]
+NAV = [("How I work", "how-i-work.html"), ("About", "about.html")]
 
 def page(rel_out, title, description, body, current=None):
     depth = rel_out.count("/")
@@ -79,7 +79,7 @@ def page(rel_out, title, description, body, current=None):
   <div class="wrap">
     <div>
       <h2>Sean Carney, Travel Advisor</h2>
-      <p>Time Well Spent: travel at your own pace.</p>
+      <p>Travel at your own pace.</p>
       <p>Based in Los Angeles. Usually somewhere with coffee and grey skies.</p>
       <p>An independent advisor with Fora Travel.</p>
     </div>
@@ -89,7 +89,6 @@ def page(rel_out, title, description, body, current=None):
         <li><a href="{FORM}">Tell me about your trip</a></li>
         <li><a href="mailto:sean.carney@fora.travel">sean.carney@fora.travel</a></li>
         <li><a href="tel:+13109075730">+1 (310) 907-5730</a></li>
-        <li><a href="{NEWSLETTER}">Get the newsletter</a></li>
       </ul>
     </div>
     <div>
