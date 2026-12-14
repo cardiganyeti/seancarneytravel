@@ -103,7 +103,7 @@ def page(rel_out, title, description, body, current=None):
       </ul>
     </div>
   </div>
-  <div class="wrap"><p>&copy; 2026 Sean Carney. Photos are my own unless credited.</p></div>
+  <div class="wrap"><p>&copy; 2026 Sean Carney. Photos are my own.</p></div>
 </footer>
 </body>
 </html>

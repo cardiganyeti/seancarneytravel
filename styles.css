@@ -131,7 +131,6 @@ figure { margin: 0; }
 .prose li { margin-bottom: 0.5rem; }
 .prose figure { margin: 2rem 0; }
 .prose figure img { border-radius: 6px; }
-.prose figure.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; }
 .verdict { border-left: 4px solid var(--copper); background: var(--paper-2); padding: 1.25rem 1.5rem; margin: 2.5rem 0; border-radius: 0 6px 6px 0; }
 .verdict h2 { margin-top: 0; }
 .meta { color: var(--ink-soft); font-size: 1rem; }
