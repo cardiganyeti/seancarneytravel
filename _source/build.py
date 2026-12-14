@@ -11,15 +11,17 @@ SITEMAP = []
 
 NAV = [("How I work", "how-i-work.html"), ("About", "about.html")]
 
-def page(rel_out, title, description, body, current=None):
+def page(rel_out, title, description, body, current=None, up=None, in_sitemap=True):
     depth = rel_out.count("/")
-    up = "../" * depth
+    if up is None:
+        up = "../" * depth
     nav = "".join(
         f'<li><a href="{href if href.startswith("http") else up + href}"{" aria-current=\"page\"" if current == label else ""}>{label}</a></li>'
         for label, href in NAV
     )
     url = SITE + ("" if rel_out == "index.html" else rel_out.replace("index.html", ""))
-    SITEMAP.append(url)
+    if in_sitemap:
+        SITEMAP.append(url)
     m = re.search(r'<img src="\{UP\}(img/[^"]+)"', body)
     img = SITE + (m.group(1) if m else "img/hero-breda-cafe.jpg")
     is_post = rel_out.startswith("journal/") and rel_out != "journal/index.html"
@@ -118,6 +120,40 @@ for f in sorted((ROOT / "pages").glob("**/*.html")):
     rel = str(f.relative_to(ROOT / "pages"))
     page(rel, meta["title"], meta["description"], body, meta.get("current"))
     print("built", rel)
+
+# Not-found page. GitHub Pages serves it at whatever address was asked for,
+# so its links and assets use root-relative paths.
+f = ROOT / "special" / "404.html"
+text = f.read_text()
+meta = dict(re.findall(r"<!--\s*(\w+):\s*(.*?)\s*-->", text.split("\n\n", 1)[0]))
+page("404.html", meta["title"], meta["description"], text.split("\n\n", 1)[1], up="/", in_sitemap=False)
+nf = OUT / "404.html"
+nf.write_text(nf.read_text().replace('<link rel="canonical" href="' + SITE + '404.html">', '<meta name="robots" content="noindex">'))
+print("built 404.html")
+
+# Old addresses that Google or old posts may still link to. GitHub Pages has
+# no server redirects, so each old address gets a small page that forwards.
+REDIRECTS = {
+    "journal/the-trip-youre-afraid-of-wasting.html": "journal/most-underrated-thing-to-do-on-vacation.html",
+}
+for old, new in REDIRECTS.items():
+    target = SITE + new
+    dest = OUT / old
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved</title>
+<link rel="canonical" href="{target}">
+<meta http-equiv="refresh" content="0; url={target}">
+</head>
+<body>
+<p>This page has moved to <a href="{target}">{target}</a>.</p>
+</body>
+</html>
+""")
+    print("redirect", old, "->", new)
 
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{u}</loc></url>\n" for u in SITEMAP) + "</urlset>\n")
